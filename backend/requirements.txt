@@ -1,0 +1,10 @@
+Django>=4.2
+djangorestframework>=3.14
+mysqlclient>=2.1
+gunicorn>=20.1
+django-cors-headers>=3.14
+boto3
+django-storages
+djangorestframework
+djangorestframework-simplejwt
+django-extensions

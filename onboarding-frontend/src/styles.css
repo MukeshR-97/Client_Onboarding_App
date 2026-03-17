@@ -1,0 +1,23 @@
+body { margin: 0; font-family: "Segoe UI", sans-serif; background: #f4f6f8; }
+.sidebar { width: 240px; background: #1f2937; color: white; height: 100vh; padding: 20px; transition: all 0.3s; }
+.sidebar h2 { margin-bottom: 40px; font-size: 24px; letter-spacing: 1px; }
+.sidebar a { display: block; margin: 12px 0; color: white; text-decoration: none; font-weight: 500; transition: 0.3s; }
+.sidebar a:hover { color: #2563eb; }
+.topbar { height: 60px; background: #2563eb; color: white; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+.btn { padding: 6px 16px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.btn:hover { background: #1d4ed8; }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+.page { padding: 20px; }
+.cards { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+.card { flex: 1; min-width: 180px; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); transition: 0.2s; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+.auth-page { max-width: 400px; margin: 80px auto; padding: 30px; background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); animation: fadeIn 0.5s ease; }
+.auth-page input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 6px; border: 1px solid #ccc; transition: 0.2s; }
+.auth-page input:focus { border-color: #2563eb; outline: none; }
+.error { color: red; }
+.table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+.table th, .table td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+.table tr:hover { background: #f3f4f6; }
+.modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); display:flex; justify-content:center; align-items:center; animation: fadeIn 0.3s; }
+.modal { background: white; padding: 25px; border-radius: 12px; min-width: 400px; box-shadow: 0 5px 25px rgba(0,0,0,0.2); }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }

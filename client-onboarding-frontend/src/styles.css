@@ -1,0 +1,480 @@
+/* ================= GLOBAL ================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+/* ================= LAYOUT ================= */
+
+.main-container {
+  display: flex;
+  font-family: 'Poppins', 'Roboto', sans-serif;
+  height: 100vh;
+  background: #f5f6fa;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  width: 240px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: #110236;
+  color: #f4f4f8;
+  padding: 20px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Header */
+
+.sidebar-header {
+  margin-bottom: 20px;
+}
+
+.sidebar-logo {
+  width: 150px;
+}
+
+/* Navigation */
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.sidebar ul li {
+  margin-bottom: 5px;
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 14px 22px;
+  border-radius: 12px;
+  color: #d0d0e5;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background: #9596c8;
+  color: #fff;
+  transform: translateX(6px);
+}
+
+.sidebar ul li a.active {
+  background: #666486;
+  color: #fff;
+  font-weight: 500;
+  transform: translateX(6px);
+}
+
+/* ================= USER INFO ================= */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+}
+
+/* Avatar */
+
+.sidebar-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #6c6df5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  color: white;
+  font-size: 18px;
+}
+
+/* User Text */
+
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+}
+
+.sidebar-user-role {
+  font-size: 12px;
+  color: #b8b8d4;
+}
+
+/* ================= LOGOUT ================= */
+
+.logout-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #5f6177;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #3e3f58;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.dashboard-content {
+  margin-left: 240px; /* same as sidebar width */
+  padding: 30px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+.dashboard-content h1 {
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ================= CARDS ================= */
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard small cards */
+
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dashboard-card {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+/* ================= FORMS ================= */
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input,
+select,
+textarea {
+  margin-bottom: 15px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4facfe;
+  box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.2);
+}
+
+/* ================= BUTTONS ================= */
+
+.btn-primary {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to right, #00f2fe, #4facfe);
+  transform: scale(1.02);
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+}
+
+/* ================= TABLE ================= */
+
+.table-card {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table thead {
+  background: #f1f5f9;
+}
+
+table th,
+table td {
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+table th {
+  font-weight: 600;
+  color: #334155;
+}
+
+table tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+table tr:hover {
+  background: #f9fafb;
+}
+
+/* ================= AUTH PAGE LAYOUT ================= */
+.auth-container {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+}
+
+/* ================= LEFT IMAGE SECTION ================= */
+.auth-image {
+  width: 75%;
+  background-image: url("./assets/auth-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* ================= RIGHT FORM SECTION ================= */
+.auth-form-wrapper {
+  width: 25%;
+  display: flex;
+  flex-direction: column;   /* stack content vertically */
+  align-items: center;      /* center form horizontally */
+  padding-top: 1px;        /* spacing from top */
+  background: #ffffff;
+  position: relative;        /* for absolute positioning of top-left logo */
+}
+
+/* ================= AUTH FORM ================= */
+.auth-form {
+  width: 85%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative;
+  align-items: center;       /* center all content horizontally */
+}
+
+/* Logo above card title (centered) */
+.logo-above-form {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+/* Form titles centered */
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #080e54;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ================= INPUTS ================= */
+.auth-form input,
+.auth-form select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: #080e54;
+}
+
+/* ================= PASSWORD FIELD ================= */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 60px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #080e54;
+  font-weight: 600;
+}
+
+/* ================= BUTTONS ================= */
+.btn-primary {
+  padding: 12px;
+  background: #080e54;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: #050a3a;
+}
+
+.btn-secondary {
+  padding: 12px;
+  background: #efefef;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* ================= ERROR & MESSAGE ================= */
+.error {
+  color: #ef4444;
+  text-align: center;
+  font-size: 14px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 10px;
+  background: #e0f7fa;
+  text-align: center;
+  width: 100%;
+}
+
+/* ================= AUTH LINK ================= */
+.auth-link {
+  text-align: center;
+  font-size: 14px;
+  width: 100%;
+}
+
+.auth-link a {
+  color: #080e54;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+/* ================= LOGO STYLING ================= */
+.auth-logo {
+  width: 100px;
+  height: auto;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .auth-image {
+    display: none;
+  }
+
+  .auth-form-wrapper {
+    width: 100%;
+    padding-top: 20px;
+  }
+}
+
+.auth-logo {
+  width: 100px !important; /* Force size */
+  height: auto !important;
+}
+
+/* Top-left logo inside the left image section */
+.auth-image {
+  position: relative; /* make .auth-image a positioning context */
+}
+
+.auth-image .logo-top-left-bg {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  width: 90px;
+  height: auto;
+}

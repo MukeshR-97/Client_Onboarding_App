@@ -1,0 +1,15 @@
+backend/gunicorn.ctl
+node_modules/
+# Python
+myenv/
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Runtime files
+*.sock
+*.pid
+*.ctl

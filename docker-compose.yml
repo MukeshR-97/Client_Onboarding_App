@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: onboarding-backend
+    command: >
+      sh -c "python manage.py makemigrations &&
+             python manage.py migrate &&
+             gunicorn core.wsgi:application --bind 0.0.0.0:8000"
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=1
+      - DJANGO_ALLOWED_HOSTS=localhost,*  # adjust as needed
+      - DATABASE_HOST=3.111.191.71
+      - DATABASE_PORT=3306
+      - DATABASE_NAME=client_onboarding
+      - DATABASE_USER=root
+      - DATABASE_PASSWORD=root3853
+    depends_on: []
+
+  frontend:
+    build:
+      context: ./client-onboarding-frontend
+    container_name: onboarding-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

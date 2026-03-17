@@ -1,0 +1,28 @@
+/* src/components/Topbar.module.css */
+
+.topbar {
+  height: 60px;
+  background-color: white;
+  padding: 0 30px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logoutBtn {
+  background-color: #2563eb;
+  color: white;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-weight: 600;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+
+.logoutBtn:hover {
+  background-color: #1e40af;
+}
